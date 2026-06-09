@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mega Pack Premium DJ - El Arsenal Definitivo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;900&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--neon:#ff3cff;--cyan:#00f0ff;--gold:#ffd700;--dark:#080818;--card:#0f0f2a}
+  body{background:var(--dark);color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:radial-gradient(ellipse at 50% 0%,#1a003a 0%,var(--dark) 70%);position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+  .badge{background:linear-gradient(90deg,var(--neon),var(--cyan));color:#000;font-weight:900;font-size:.75rem;letter-spacing:2px;padding:6px 18px;border-radius:50px;display:inline-block;margin-bottom:20px;text-transform:uppercase}
+  .hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,10vw,7rem);line-height:1;background:linear-gradient(135deg,#fff 30%,var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px}
+  .hero h1 span{background:linear-gradient(135deg,var(--neon),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .hero-sub{font-size:clamp(1rem,3vw,1.4rem);color:#b0b8d8;max-width:700px;margin:0 auto 30px;line-height:1.6}
+  .hero-sub strong{color:#fff}
+  .glow-line{width:200px;height:3px;background:linear-gradient(90deg,var(--neon),var(--cyan));margin:20px auto;border-radius:10px;box-shadow:0 0 20px var(--cyan)}
+  .price-box{background:linear-gradient(135deg,#1a0030,#00102a);border:1px solid rgba(0,240,255,.3);border-radius:20px;padding:30px 40px;margin:30px auto;display:inline-block;position:relative}
+  .price-box::after{content:'🔥 OFERTA LIMITADA';position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--neon),var(--gold));color:#000;font-weight:900;font-size:.7rem;padding:4px 14px;border-radius:20px;white-space:nowrap}
+  .price-old{font-size:1.1rem;color:#888;text-decoration:line-through}
+  .price-now{font-family:'Bebas Neue',sans-serif;font-size:4rem;color:var(--gold);line-height:1;text-shadow:0 0 20px rgba(255,215,0,.5)}
+  .price-note{font-size:.85rem;color:var(--cyan);margin-top:5px}
+  .btn-main{display:inline-block;background:linear-gradient(135deg,var(--neon),#7b00ff);color:#fff;font-weight:900;font-size:1.1rem;padding:18px 45px;border-radius:50px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;box-shadow:0 0 40px rgba(255,60,255,.5);transition:transform .2s,box-shadow .2s;cursor:pointer;border:none;margin:10px 5px}
+  .btn-main:hover{transform:scale(1.05);box-shadow:0 0 60px rgba(255,60,255,.8)}
+  .btn-main.cyan{background:linear-gradient(135deg,#00b8ff,var(--cyan));box-shadow:0 0 40px rgba(0,240,255,.4)}
+  .btn-main.cyan:hover{box-shadow:0 0 60px rgba(0,240,255,.8)}
+  .urgency{color:#ff6b6b;font-size:.9rem;margin-top:10px;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+
+  /* PROBLEMA */
+  .section{padding:80px 20px;max-width:1100px;margin:0 auto}
+  .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,6vw,3.5rem);text-align:center;margin-bottom:15px}
+  .section-title .accent{color:var(--cyan)}
+  .section-title .accent2{color:var(--neon)}
+  .divider{width:80px;height:4px;background:linear-gradient(90deg,var(--neon),var(--cyan));margin:0 auto 50px;border-radius:10px}
+
+  .pain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .pain-card{background:var(--card);border:1px solid rgba(255,60,255,.2);border-radius:16px;padding:25px;display:flex;gap:15px;align-items:flex-start}
+  .pain-icon{font-size:2rem;flex-shrink:0}
+  .pain-card h3{color:#ff6b6b;font-size:1rem;margin-bottom:5px}
+  .pain-card p{color:#9ba3c2;font-size:.9rem;line-height:1.5}
+
+  /* QUÉ ES */
+  .what-section{background:linear-gradient(180deg,var(--dark),#0a0022,var(--dark));padding:80px 20px}
+  .what-inner{max-width:1100px;margin:0 auto}
+  .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:25px;margin-top:50px}
+  .feat-card{background:linear-gradient(135deg,#0d0d2b,#1a003a);border:1px solid rgba(0,240,255,.2);border-radius:20px;padding:30px;transition:transform .2s,box-shadow .2s}
+  .feat-card:hover{transform:translateY(-5px);box-shadow:0 10px 40px rgba(0,240,255,.2)}
+  .feat-icon{width:55px;height:55px;background:linear-gradient(135deg,var(--neon),var(--cyan));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:15px}
+  .feat-card h3{color:#fff;font-size:1.1rem;margin-bottom:8px}
+  .feat-card p{color:#9ba3c2;font-size:.9rem;line-height:1.6}
+
+  /* PARA QUIÉN */
+  .who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin-top:40px}
+  .who-card{background:var(--card);border:1px solid rgba(255,215,0,.2);border-radius:16px;padding:25px;text-align:center;transition:transform .2s}
+  .who-card:hover{transform:scale(1.04)}
+  .who-card .icon{font-size:2.5rem;margin-bottom:10px}
+  .who-card h3{color:var(--gold);font-size:1rem;margin-bottom:5px}
+  .who-card p{color:#9ba3c2;font-size:.85rem}
+
+  /* TESTIMONIOS */
+  .test-section{background:linear-gradient(180deg,var(--dark),#001a0a,var(--dark));padding:80px 20px}
+  .test-inner{max-width:1100px;margin:0 auto}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;margin-top:50px}
+  .test-card{background:var(--card);border:1px solid rgba(0,240,255,.15);border-radius:20px;padding:30px;position:relative}
+  .test-card::before{content:'"';font-size:5rem;color:var(--cyan);opacity:.2;position:absolute;top:5px;left:15px;line-height:1;font-family:Georgia,serif}
+  .stars{color:var(--gold);font-size:1.2rem;margin-bottom:12px}
+  .test-card p{color:#c8d0e8;font-size:.95rem;line-height:1.6;font-style:italic;margin-bottom:15px}
+  .test-name{color:var(--cyan);font-weight:700;font-size:.9rem}
+
+  /* GARANTÍA */
+  .guarantee{background:linear-gradient(135deg,#0a1a0a,#001a00);border:2px solid #00ff88;border-radius:20px;padding:40px;text-align:center;max-width:700px;margin:0 auto}
+  .guarantee-icon{font-size:4rem;margin-bottom:15px}
+  .guarantee h3{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:#00ff88;margin-bottom:10px}
+  .guarantee p{color:#a0d8b0;line-height:1.6}
+
+  /* FAQ */
+  .faq-list{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  .faq-item{background:var(--card);border:1px solid rgba(255,60,255,.15);border-radius:14px;padding:20px 25px;cursor:pointer}
+  .faq-q{color:var(--cyan);font-weight:700;margin-bottom:8px;font-size:.95rem}
+  .faq-a{color:#9ba3c2;font-size:.9rem;line-height:1.6}
+
+  /* CTA FINAL */
+  .cta-section{background:radial-gradient(ellipse at 50% 50%,#1a003a 0%,var(--dark) 70%);padding:100px 20px;text-align:center;position:relative;overflow:hidden}
+  .cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(255,60,255,.1),transparent 70%);border-radius:50%;pointer-events:none}
+
+  /* FREE DOWNLOAD */
+  .free-section{background:linear-gradient(135deg,#001428,#002800);border-top:3px solid var(--gold);border-bottom:3px solid var(--gold);padding:80px 20px;text-align:center}
+  .free-badge{background:var(--gold);color:#000;font-weight:900;font-size:1rem;letter-spacing:3px;padding:8px 25px;border-radius:50px;display:inline-block;margin-bottom:20px;text-transform:uppercase}
+  .free-section h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,8vw,5rem);color:#fff;margin-bottom:15px;line-height:1}
+  .free-section p{color:#b0d4b0;max-width:600px;margin:0 auto 30px;font-size:1rem;line-height:1.6}
+  .btn-free{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),#ff8c00);color:#000;font-weight:900;font-size:1.2rem;padding:20px 50px;border-radius:50px;text-decoration:none;text-transform:uppercase;letter-spacing:1px;box-shadow:0 0 40px rgba(255,215,0,.5);transition:transform .2s,box-shadow .2s}
+  .btn-free:hover{transform:scale(1.05);box-shadow:0 0 60px rgba(255,215,0,.8)}
+
+  /* FOOTER */
+  footer{background:#030310;padding:30px 20px;text-align:center;color:#444;font-size:.8rem}
+  footer a{color:#666;text-decoration:none}
+
+  /* FLOATING */
+  .floating-cta{position:fixed;bottom:20px;right:20px;z-index:1000;animation:bounceIn .5s ease}
+  @keyframes bounceIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+
+  .separator{height:1px;background:linear-gradient(90deg,transparent,rgba(0,240,255,.3),transparent);margin:0}
+
+  @media(max-width:600px){
+    .price-now{font-size:3rem}
+    .btn-main{padding:16px 30px;font-size:1rem}
+  }
+</style>
+</head>
+<body>
+
+<!-- FLOATING BTN -->
+<a href="https://go.hotmart.com/H105675917Q?dp=1" target="_blank" class="floating-cta">
+  <button class="btn-main" style="margin:0;font-size:.85rem;padding:14px 22px;">🎧 ¡COMPRAR AHORA!</button>
+</a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">🔥 El #1 Pack para DJs Profesionales</div>
+  <h1>MEGA PACK<br/><span>PREMIUM DJ</span></h1>
+  <div class="glow-line"></div>
+  <p class="hero-sub">El arsenal definitivo para tus mezclas en vivo.<br/><strong>Versiones Extended · Audio Premium · Listo para Serato, VirtualDJ, Rekordbox & Traktor</strong></p>
+
+  <div class="price-box">
+    <div class="price-old">Valor real: $30.00</div>
+    <div class="price-now">$10.00</div>
+    <div class="price-note">✅ Un solo pago · Acceso de por vida</div>
+  </div>
+
+  <div>
+    <a href="https://go.hotmart.com/H105675917Q?dp=1" target="_blank" class="btn-main">🎵 ¡QUIERO EL PACK AHORA!</a>
+  </div>
+  <p class="urgency">⚡ Oferta por tiempo limitado — Precio puede subir pronto</p>
+</section>
+
+<div class="separator"></div>
+
+<!-- PROBLEMA -->
+<div style="background:var(--dark);padding:80px 20px">
+  <div class="section" style="padding:0">
+    <div class="section-title">¿TE PASA <span class="accent2">ESTO</span>?</div>
+    <div class="divider"></div>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <div class="pain-icon">😩</div>
+        <div>
+          <h3>Horas editando canciones</h3>
+          <p>Pierdes tiempo valioso preparando pistas que deberían estar listas para mezclar.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😬</div>
+        <div>
+          <h3>Transiciones abruptas</h3>
+          <p>Tus enganches no fluyen bien y cortan la energía de la pista de baile.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">📉</div>
+        <div>
+          <h3>Audio de baja calidad</h3>
+          <p>Descargas de YouTube que suenan mal en equipos profesionales de sonido.</p>
+        </div>
+      </div>
+      <div class="pain-card">
+        <div class="pain-icon">😰</div>
+        <div>
+          <h3>Sets sin estructura</h3>
+          <p>No tienes las versiones correctas (intros, outros, acapellas) para dominar la pista.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUÉ ES -->
+<section class="what-section">
+  <div class="what-inner">
+    <div class="section-title" style="text-align:center">¿QUÉ INCLUYE EL <span class="accent">MEGA PACK</span>?</div>
+    <div class="divider"></div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🎵</div>
+        <h3>Versiones Extended con Intros & Outros</h3>
+        <p>Canciones perfectamente estructuradas con beats al inicio y al final para enganches 100% limpios y profesionales.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎛️</div>
+        <h3>Herramientas de Mezcla</h3>
+        <p>Efectos, acapellas y elementos de transición ideales para crear mashups y remezclas en tiempo real.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🔊</div>
+        <h3>Calidad de Audio Premium</h3>
+        <p>Todo el material masterizado en alta fidelidad. Suena con máxima potencia en cualquier sistema de sonido o club.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">☁️</div>
+        <h3>Acceso a Google Drive</h3>
+        <p>Descarga desde tu PC o celular en cualquier momento. Acceso inmediato al correo tras tu compra.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">♾️</div>
+        <h3>Acceso de Por Vida</h3>
+        <p>Un solo pago y el material es tuyo para siempre. Sin suscripciones ni cargos ocultos.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎯</div>
+        <h3>Compatible con todo software</h3>
+        <p>Funciona perfecto con Serato, Virtual DJ, Rekordbox y Traktor. Solo descarga y arrastra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="separator"></div>
+
+<!-- PARA QUIÉN -->
+<div style="background:var(--dark);padding:80px 20px">
+  <div class="section" style="padding:0">
+    <div class="section-title">¿PARA QUIÉN <span class="accent">ES ESTO</span>?</div>
+    <div class="divider"></div>
+    <div class="who-grid">
+      <div class="who-card">
+        <div class="icon">🎧</div>
+        <h3>DJs Profesionales</h3>
+        <p>Lleva tus sets al siguiente nivel con material de élite.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">🌱</div>
+        <h3>DJs Principiantes</h3>
+        <p>Empieza con el pie derecho con herramientas pro desde el día 1.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">🎶</div>
+        <h3>Productores Musicales</h3>
+        <p>Materiales de calidad para crear y producir sin limitaciones.</p>
+      </div>
+      <div class="who-card">
+        <div class="icon">📱</div>
+        <h3>Creadores de Contenido</h3>
+        <p>Audio impecable para tus videos, streams y redes sociales.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIOS -->
+<section class="test-section">
+  <div class="test-inner">
+    <div class="section-title" style="text-align:center">LO QUE DICEN NUESTROS <span class="accent2">CLIENTES</span></div>
+    <div class="divider"></div>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>El mejor pack que he comprado. Viene con música de calidad y súper organizado. ¡Es lo mejor que hay en el mercado!</p>
+        <div class="test-name">— Patricia Meléndez</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>Soy principiante y desde que tengo el pack mis mezclas se fueron a otro nivel. No puedo creer el cambio que hice.</p>
+        <div class="test-name">— Luis Pérez</div>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>En algún momento pensé que la música de YouTube tenía calidad. Qué equivocado estaba. Compré este pack y wooow, mis mezclas suenan increíble.</p>
+        <div class="test-name">— Mauricio Maldonado</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTÍA -->
+<div style="background:var(--dark);padding:80px 20px">
+  <div class="section" style="padding:0">
+    <div class="section-title" style="text-align:center">TU COMPRA <span class="accent">SIN RIESGO</span></div>
+    <div class="divider"></div>
+    <div class="guarantee">
+      <div class="guarantee-icon">🛡️</div>
+      <h3>GARANTÍA DE 7 DÍAS</h3>
+      <p>Si por cualquier razón no estás satisfecho con el Mega Pack Premium DJ, tienes <strong>7 días completos</strong> para solicitar tu reembolso sin preguntas. Tu inversión está 100% protegida.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div style="background:linear-gradient(180deg,var(--dark),#050515);padding:80px 20px">
+  <div class="section" style="padding:0">
+    <div class="section-title" style="text-align:center">PREGUNTAS <span class="accent">FRECUENTES</span></div>
+    <div class="divider"></div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">🎵 ¿Cómo recibo el acceso después de pagar?</div>
+        <div class="faq-a">El acceso llega de forma <strong>inmediata</strong> a tu correo electrónico tras confirmar el pago.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">💳 ¿Cuáles son los métodos de pago?</div>
+        <div class="faq-a">Aceptamos tarjeta de crédito/débito (Visa, Mastercard) y PayPal. Todo procesado de forma segura por Hotmart.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">📥 ¿Puedo descargar el material?</div>
+        <div class="faq-a">Sí, tendrás acceso a Google Drive con todo el contenido. Puedes descargar desde tu PC o celular en cualquier momento.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">🕒 ¿Hasta cuándo puedo ver el contenido?</div>
+        <div class="faq-a">Con un solo pago obtienes acceso <strong>de por vida</strong>. Sin mensualidades ni sorpresas.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">🎧 ¿Sirve para principiantes?</div>
+        <div class="faq-a">¡Absolutamente! El pack está diseñado para DJs profesionales y también para quienes están comenzando su carrera.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<section class="cta-section">
+  <div style="max-width:800px;margin:0 auto">
+    <div class="badge">⏰ ¡No lo dejes pasar!</div>
+    <div class="section-title" style="margin-bottom:20px">¿LISTO PARA <span class="accent">DOMINAR</span> LA PISTA?</div>
+    <p style="color:#b0b8d8;font-size:1.1rem;margin-bottom:30px;line-height:1.6">Únete a cientos de DJs que ya transformaron sus mezclas con el Mega Pack Premium. Por solo <strong style="color:var(--gold)">$10.00</strong> tienes acceso inmediato y de por vida.</p>
+    <div class="price-box" style="margin-bottom:30px">
+      <div class="price-old">Valor real: $30.00</div>
+      <div class="price-now">$10.00</div>
+      <div class="price-note">✅ Un solo pago · Acceso de por vida · Descarga inmediata</div>
+    </div>
+    <a href="https://go.hotmart.com/H105675917Q?dp=1" target="_blank" class="btn-main">🎧 ¡COMPRAR AHORA POR $10!</a>
+    <br/>
+    <p style="color:#666;font-size:.85rem;margin-top:15px">🔒 Pago 100% seguro vía Hotmart · Garantía de 7 días</p>
+  </div>
+</section>
+
+<!-- PRUEBA GRATIS -->
+<section class="free-section">
+  <div class="free-badge">🎁 GRATIS</div>
+  <h2>DESCARGA TU<br/>PRUEBA GRATIS</h2>
+  <p>¿Quieres probar la calidad antes de comprar? Descarga una muestra gratuita del Mega Pack Premium DJ y comprueba tú mismo la diferencia.</p>
+  <a href="https://drive.google.com/drive/folders/1wnZfueIg5OjxzTqQ5i29nYQiMYIZnX6J" target="_blank" class="btn-free">
+    ⬇️ DESCARGAR PRUEBA GRATIS
+  </a>
+  <p style="color:#888;font-size:.8rem;margin-top:15px">Acceso inmediato · Sin tarjeta requerida</p>
+</section>
+
+<footer>
+  <p>© 2025 Mega Pack Premium DJ. Todos los derechos reservados.</p>
+  <p style="margin-top:8px">Producto digital distribuido por <a href="https://hotmart.com" target="_blank">Hotmart</a></p>
+</footer>
+
+</body>
+</html>
